@@ -192,8 +192,8 @@ a:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--accent);outlin
 /* ===== 流程圖 ===== */
 .flow{
   display:grid;
-  grid-template-columns:minmax(0,1.35fr) 40px minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);
-  grid-template-rows:auto auto;
+  grid-template-columns:minmax(0,1.35fr) 36px minmax(0,1.05fr) 36px minmax(0,1fr) 36px minmax(0,1fr);
+  grid-template-rows:auto auto auto;
   row-gap:14px;
   align-items:center;
   margin-top:20px;
@@ -204,29 +204,51 @@ a:focus-visible,.table-wrap:focus-visible{outline:3px solid var(--accent);outlin
   padding:14px 16px;
   background:var(--paper);
 }
-.node .tag{display:block;font-size:16px;color:var(--muted);font-weight:500}
-.node .name{display:block;font-size:19px;font-weight:700;color:var(--ink);line-height:1.5}
-.node .desc{display:block;font-size:16px;color:var(--muted);line-height:1.6;margin-top:4px}
+.node .tag{display:block;font-size:15px;color:var(--muted);font-weight:500}
+.node .name{display:block;font-size:18px;font-weight:700;color:var(--ink);line-height:1.5}
+.node .desc{display:block;font-size:15px;color:var(--muted);line-height:1.55;margin-top:4px}
 .node.call{border-color:var(--accent)}
 .node.call .tag{color:var(--accent)}
+.node.cond{border-color:var(--accent);border-style:dashed;background:#fafdfe}
+.node.cond .tag{color:var(--accent)}
+.node.is-new{border-color:var(--accent);background:var(--accent-soft)}
+.node.is-new .tag{color:var(--accent);font-weight:700}
 .node.out{background:var(--accent);border-color:var(--accent)}
 .node.out .tag,.node.out .name,.node.out .desc{color:#fff}
+.badge-new{
+  display:inline-block;
+  margin-left:6px;
+  font-size:13px;
+  font-weight:700;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border:1px solid var(--accent);
+  border-radius:4px;
+  padding:0 6px;
+  line-height:1.5;
+  vertical-align:middle;
+}
+.node.is-new .badge-new{background:var(--paper)}
 .n-srcA{grid-column:1;grid-row:1}
 .n-srcB{grid-column:1;grid-row:2}
+.n-srcC{grid-column:1;grid-row:3}
 .n-call1{grid-column:3;grid-row:2}
-.n-call2{grid-column:5;grid-row:1 / span 2}
-.n-out{grid-column:7;grid-row:1 / span 2}
+.n-call1b{grid-column:3;grid-row:3}
+.n-call2{grid-column:5;grid-row:1 / span 3}
+.n-out{grid-column:7;grid-row:1 / span 3}
 .arrow{
   display:flex;
   align-items:center;
   justify-content:center;
   color:var(--accent);
-  font-size:26px;
+  font-size:24px;
   font-weight:700;
 }
 .a-b1{grid-column:2;grid-row:2}
 .a-b2{grid-column:4;grid-row:2}
-.a-c2{grid-column:6;grid-row:1 / span 2}
+.a-c1{grid-column:2;grid-row:3}
+.a-c2-in{grid-column:4;grid-row:3}
+.a-c2{grid-column:6;grid-row:1 / span 3}
 .a-long{
   grid-column:2 / span 3;
   grid-row:1;
@@ -316,10 +338,10 @@ td.r,th.r{text-align:right}
   .pairs{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr;row-gap:8px}
   .flow > *{grid-column:1 !important;grid-row:auto !important}
-  .a-long,.a-b1,.a-b2,.a-c2{display:none}
+  .a-long,.a-b1,.a-b2,.a-c1,.a-c2-in,.a-c2{display:none}
   .a-down{display:flex}
-  .n-srcB{order:1}.d1{order:2}.n-call1{order:3}.d-plus{order:4}.n-srcA{order:5}.d2{order:6}.n-call2{order:7}.d3{order:8}.n-out{order:9}
-  .d-plus{font-size:18px;font-weight:500}
+  .n-srcB{order:1}.d1{order:2}.n-call1{order:3}.d-plus1{order:4}.n-srcC{order:5}.d-c1{order:6}.n-call1b{order:7}.d-plus2{order:8}.n-srcA{order:9}.d2{order:10}.n-call2{order:11}.d3{order:12}.n-out{order:13}
+  .d-plus1,.d-plus2{font-size:18px;font-weight:500}
 }
 @media (max-width:560px){
   body{font-size:17px}
@@ -491,11 +513,11 @@ td.r,th.r{text-align:right}
     <div class="panel-body">
     <dl class="facts">
       <dt>適用範圍</dt><dd>住院中病人之每週病情摘要</dd>
-      <dt>產出內容</dt><dd>三段式住院週報（1000 字以內）</dd>
-      <dt>相關文件</dt><dd>住院週報自動產生作業說明書.md（技術與維護細節）</dd>
+      <dt>產出內容</dt><dd>兩段式住院週報（1000 字以內；若有歷次週報，另含【本次住院重要摘要】）</dd>
+      <dt>相關文件</dt><dd>住院週報自動產生作業說明書.md、住院週報病程紀錄納入修改計畫書.md（v1.7.2）</dd>
       <dt>製作日期</dt><dd class="num">2026-09-29</dd>
     </dl>
-    <p class="lead">在送進任何提示詞之前，程式先決定「要分析誰」與「分析哪一段期間」，這兩項條件會固定套用在後續兩次 AI 呼叫上。</p>
+    <p class="lead">在送進任何提示詞之前，程式先決定「要分析誰」與「分析哪一段期間」，這兩項條件會固定套用在後續的資料擷取與各階段 AI 呼叫上。</p>
 
     <div class="pairs">
       <div class="pair-block">
@@ -511,10 +533,11 @@ td.r,th.r{text-align:right}
       <div class="pair-block">
         <h4>資料時間區間</h4>
         <dl>
-          <dt>規則</dt><dd>執行日往前 7 天～執行日（滾動 7 日區間）</dd>
-          <dt>套用方式</dt><dd>此區間會寫入每一段 AI 提示詞，明確要求「只整理區間內資料，區間外忽略」</dd>
+          <dt>規則</dt><dd>執行日往前 7 天～執行日（滾動 7 日區間，含起訖日）</dd>
+          <dt>套用方式</dt><dd>此區間會寫入每一段 AI 提示詞，要求「只整理區間內資料，區間外忽略」</dd>
+          <dt>補登例外</dt><dd><strong>僅適用於病程紀錄</strong>：臨床時間或建立時間（補登時間）任一落在區間內即納入，並註明為補登；其他段落仍嚴格排除區間外資料</dd>
         </dl>
-        <p class="callout">下方兩次 AI 呼叫的提示詞，皆會帶入這個滾動 7 日區間作為時間邊界。</p>
+        <p class="callout">若補登紀錄於週報執行後才寫入系統，將於下一週報執行時以補登紀錄納入。</p>
       </div>
     </div>
     </div>
@@ -529,16 +552,17 @@ td.r,th.r{text-align:right}
       <span class="toggle" aria-hidden="true"><span class="t-open">展開 ▾</span><span class="t-close">收合 ▴</span></span>
     </summary>
     <div class="panel-body">
-    <p class="lead">每位病患最多呼叫 2 次院內自建 AI。醫囑資料量最大，若與其他段落一次送出，容易超過模型可處理的長度上限，因此先單獨濃縮，再與其餘段落彙整，送第 2 次呼叫產出最終週報。</p>
+    <p class="lead">本次改版新增「<strong>步驟 6-1 病程紀錄（Progress Note）</strong>」，使週報能反映醫療團隊記載的病況變化、評估與治療計畫。系統採「<strong>原文優先、超過才濃縮</strong>」原則處理病程紀錄；醫囑則因資料量最大，維持先單獨濃縮再彙整。每位病患全程設有 AI 呼叫上限（15 次，並保留 2 次額度給最終週報），兼顧資料完整性與系統穩定度。</p>
 
     <h3>整體流程</h3>
-    <div class="flow" role="img" aria-label="步驟 0 至 5 的資料直接送入第 2 次 AI 呼叫；步驟 6 醫囑先經第 1 次 AI 呼叫濃縮，再送入第 2 次呼叫；第 2 次呼叫產出三段式住院週報。">
+    <div class="flow" role="img" aria-label="步驟 0 至 5（含步驟 0-1 歷次週報）直接併入步驟 8 最終住院週報；步驟 6 醫囑先經 AI 濃縮後併入；新增步驟 6-1 病程紀錄採原文優先，未超過門檻直接送原文，超過時先經 AI 濃縮（必要時依時間分段）再併入；步驟 8 彙整產出兩段式住院週報，若輸出遭截斷會自動以 700 字精簡版重試一次。">
       <div class="node n-srcA">
-        <span class="tag">步驟 0～5</span>
-        <span class="name">基本資料、檢驗、檢查／X光、微生物、手術、會診</span>
+        <span class="tag">步驟 0～5（含 0-1）</span>
+        <span class="name">基本資料、歷次週報、檢驗、檢查／X光、微生物、手術、會診</span>
+        <span class="desc">歷次週報先濃縮；其餘段落於總量超限時才縮減</span>
       </div>
       <div class="a-long" aria-hidden="true"></div>
-      <div class="arrow a-down d-plus" aria-hidden="true">＋ 一併送入</div>
+      <div class="arrow a-down d-plus1" aria-hidden="true">＋</div>
 
       <div class="node n-srcB">
         <span class="tag">步驟 6</span>
@@ -548,29 +572,44 @@ td.r,th.r{text-align:right}
       <div class="arrow a-b1" aria-hidden="true">→</div>
       <div class="arrow a-down d1" aria-hidden="true">↓</div>
       <div class="node call n-call1">
-        <span class="tag">第 1 次 AI 呼叫</span>
+        <span class="tag">AI 單獨濃縮</span>
         <span class="name">醫囑濃縮</span>
       </div>
       <div class="arrow a-b2" aria-hidden="true">→</div>
+
+      <div class="node is-new n-srcC">
+        <span class="tag">步驟 6-1<span class="badge-new">新增</span></span>
+        <span class="name">病程紀錄</span>
+        <span class="desc">15 分頁・主治已確認・含補登</span>
+      </div>
+      <div class="arrow a-c1" aria-hidden="true">→</div>
+      <div class="arrow a-down d-c1" aria-hidden="true">↓</div>
+      <div class="node cond n-call1b">
+        <span class="tag">依總量判斷</span>
+        <span class="name">原文優先／超量濃縮</span>
+        <span class="desc">未超門檻直入原文；超過才 AI 濃縮（必要時依時間分段）</span>
+      </div>
+      <div class="arrow a-c2-in" aria-hidden="true">→</div>
+      <div class="arrow a-down d-plus2" aria-hidden="true">＋ 一併送入</div>
       <div class="arrow a-down d2" aria-hidden="true">↓</div>
 
       <div class="node call n-call2">
-        <span class="tag">第 2 次 AI 呼叫</span>
+        <span class="tag">步驟 8 最終呼叫</span>
         <span class="name">最終住院週報</span>
-        <span class="desc">彙整步驟 0～5 與醫囑濃縮結果</span>
+        <span class="desc">彙整所有段落與摘要；截斷時自動改 700 字重試 1 次</span>
       </div>
       <div class="arrow a-c2" aria-hidden="true">→</div>
       <div class="arrow a-down d3" aria-hidden="true">↓</div>
 
       <div class="node out n-out">
         <span class="tag">產出</span>
-        <span class="name">三段式住院週報</span>
-        <span class="desc">1000 字以內</span>
+        <span class="name">兩段式住院週報</span>
+        <span class="desc">1000 字以內（有歷次週報時另含住院重要摘要）</span>
       </div>
     </div>
 
-    <h3>資料段落：擷取哪些內容（共 7 個段落）</h3>
-    <p>程式自動讀取住院明細各頁籤的內容，整理成下列段落。</p>
+    <h3>資料段落：擷取哪些內容（共 9 個段落）</h3>
+    <p>程式自動讀取住院明細各頁籤與病程紀錄資料表，依序整理成下列段落。</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -582,17 +621,41 @@ td.r,th.r{text-align:right}
           </tr>
         </thead>
         <tbody>
-          <tr><td class="c num">0</td><td>基本資料</td><td>直接寫入</td><td>併入第 2 次呼叫</td></tr>
-          <tr><td class="c num">1</td><td>檢驗</td><td>只取異常項目</td><td>併入第 2 次呼叫</td></tr>
-          <tr><td class="c num">2</td><td>檢查／X光</td><td>原文寫入</td><td>併入第 2 次呼叫</td></tr>
-          <tr><td class="c num">3</td><td>微生物</td><td>原文寫入</td><td>併入第 2 次呼叫</td></tr>
-          <tr><td class="c num">4</td><td>手術</td><td>原文寫入</td><td>併入第 2 次呼叫</td></tr>
-          <tr><td class="c num">5</td><td>會診</td><td>原文寫入</td><td>併入第 2 次呼叫</td></tr>
-          <tr><td class="c num">6</td><td>醫囑</td><td>只取區間內醫囑</td><td class="hl">第 1 次呼叫單獨濃縮，結果再併入第 2 次呼叫</td></tr>
+          <tr><td class="c num">0</td><td>基本資料</td><td>直接寫入</td><td>併入步驟 8 最終呼叫</td></tr>
+          <tr><td class="c num">0-1</td><td>歷次週報（Weekly）</td><td>讀取本次住院全部歷次週報（不限 7 日區間）</td><td>單獨濃縮（超量時分段）後併入步驟 8，供產出【本次住院重要摘要】</td></tr>
+          <tr><td class="c num">1</td><td>檢驗</td><td>只取異常項目</td><td>併入步驟 8 最終呼叫（總量超限時才縮減）</td></tr>
+          <tr><td class="c num">2</td><td>檢查／X光</td><td>原文寫入</td><td>併入步驟 8 最終呼叫（總量超限時才縮減）</td></tr>
+          <tr><td class="c num">3</td><td>微生物</td><td>原文寫入</td><td>併入步驟 8 最終呼叫（總量超限時才縮減）</td></tr>
+          <tr><td class="c num">4</td><td>手術</td><td>原文寫入</td><td>併入步驟 8 最終呼叫（總量超限時才縮減）</td></tr>
+          <tr><td class="c num">5</td><td>會診</td><td>原文寫入</td><td>併入步驟 8 最終呼叫（總量超限時才縮減）</td></tr>
+          <tr><td class="c num">6</td><td>醫囑</td><td>只取區間內醫囑</td><td class="hl">單獨呼叫 AI 濃縮（必要時分段），結果再併入步驟 8</td></tr>
+          <tr><td class="c num">6-1</td><td>病程紀錄（Progress Note）<span class="badge-new">新增</span></td><td>納入 15 分頁有效紀錄（Progress 與各類紀錄限主治已確認；VS note、Duty 無須簽核直接納入）；臨床時間或建立時間任一落於區間內即收錄，依臨床時間由舊到新排列，不含人員姓名／代碼</td><td class="hl">原文優先：加入後未超門檻直接以原文送步驟 8；超過門檻才先濃縮（800 字內，必要時依時間分段各 600 字內再整合）</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="table-note">以上 7 個段落彙整後，由第 2 次呼叫產出最終住院週報。</p>
+    <p class="table-note">以上段落彙整後，由步驟 8 最終呼叫產出住院週報。若病程紀錄讀取或濃縮發生失敗，依資料完整原則該次不產生週報並記錄錯誤；若僅區間內無病程紀錄，則略過該段、照常產生週報。</p>
+
+    <h3>新增來源明細：病程紀錄（Progress Note）納入與排除規則</h3>
+    <div class="pairs">
+      <div class="pair-block">
+        <h4>納入範圍（共 15 個分頁）</h4>
+        <dl>
+          <dt>直接納入</dt><dd><strong>VS note、Duty</strong>（無主治確認流程）</dd>
+          <dt>主治已確認</dt><dd><strong>Progress</strong>（含 S／O／A+P）、<strong>Transfer、Accept、會議、Pre_op、Op_note、Post_op、Note、Procedure、出院記錄、H/D note、譫妄評估、What Matters</strong></dd>
+          <dt>主治意見</dt><dd>一併以【VS Comment】納入，不含撰寫者與日期</dd>
+          <dt>時間標示</dt><dd>每筆標示「臨床時間」或「補登時間（含原臨床時間）」</dd>
+        </dl>
+      </div>
+      <div class="pair-block">
+        <h4>排除項目與保護原則</h4>
+        <dl>
+          <dt>排除分頁</dt><dd><strong>Weekly</strong>（步驟 0-1 已使用）、<strong>實証</strong>（依決議不納入）</dd>
+          <dt>排除狀態</dt><dd>主治尚未確認之病程紀錄、修改前舊版、已刪除紀錄</dd>
+          <dt>排除欄位</dt><dd>不附加人員姓名或代碼；不納入修改註記、附加圖片、教學與科部評論</dd>
+        </dl>
+        <p class="callout"><strong>臨床判讀提醒：</strong>住院醫師或專師近期撰寫、執行當下主治醫師尚未點選確認的紀錄不會進入本次週報（超過 7 日區間後才補簽者後續亦不補納入），可避免未確認標註造成臨床混淆。</p>
+      </div>
+    </div>
 
     <h3>系統提示詞（每次呼叫皆帶入）</h3>
     <div class="prompt">
@@ -604,13 +667,13 @@ td.r,th.r{text-align:right}
       <li>一律使用繁體中文。</li>
       <li>純文字輸出，不得使用任何排版符號。</li>
       <li>不可自行推測或新增資料，只能依提供內容整理。</li>
-      <li>一律標明目標區間，區間外資料忽略。</li>
+      <li>一律標明目標區間，區間外資料忽略（唯病程紀錄中於區間內補登者為例外，並明確限定僅適用病程紀錄）。</li>
       <li>存檔前另由程式二次清除格式符號（雙重保險）。</li>
     </ul>
 
     <div class="call-block">
-      <h3>第 1 次 AI 呼叫：醫囑濃縮</h3>
-      <p class="src">資料來源：<strong>步驟 6 醫囑</strong>（前處理：只取目標區間內的醫囑）</p>
+      <h3>步驟 6：醫囑濃縮</h3>
+      <p class="src">資料來源：<strong>步驟 6 醫囑</strong>（前處理：只取目標區間內的醫囑；超量時自動分段濃縮並整合）</p>
       <p class="label">提示詞內容</p>
       <div class="prompt">
         <ol>
@@ -625,23 +688,38 @@ td.r,th.r{text-align:right}
     </div>
 
     <div class="call-block">
-      <h3>第 2 次 AI 呼叫：最終住院週報</h3>
-      <p class="src">資料來源：<strong>步驟 0～5 彙整</strong>，加上<strong>第 1 次呼叫結果（醫囑濃縮摘要）</strong></p>
+      <h3>步驟 6-1：病程紀錄濃縮<span class="badge-new">新增</span></h3>
+      <p class="src">觸發條件：<strong>原文優先</strong>，僅當原文併入後超過送出門檻（約 8.2 萬估算 token）時觸發；多數病人直接以原文送步驟 8、不經此呼叫</p>
+      <p class="label">段落濃縮提示詞（單次濃縮與分段整合共用，800 字以內）</p>
+      <div class="prompt">
+        <p>以下是醫療團隊記載的病程紀錄（VS Note、Duty、Progress、Transfer 等），依臨床時間由舊到新排列；目標區間為（起～迄）。</p>
+        <p>標示「補登時間」的紀錄，臨床時間早於目標區間，但是在目標區間內才補寫，仍請納入整理，並註明為補登。</p>
+        <p>請整理出病況變化、重要的評估與診斷、主要處置與治療、治療計畫與尚未解決的問題，並保留日期。</p>
+        <p>【VS Comment】為主治醫師對該筆紀錄的意見，請與該筆內容一併整理，不可改寫成其他人的意見。</p>
+        <p>不可自行推測或新增資料，只能根據提供的內容整理。</p>
+        <p>請整理出專業、精簡、濃縮、提供 weekly summary 使用的內容，並控制在 800 字以內。</p>
+      </div>
+      <p class="table-note">若病程紀錄本身超過單次送出門檻，系統會依紀錄與臨床時間順序平均切分，每段共用上述整理說明（上限調整為 <strong>600 字以內</strong>），各段濃縮完成後再以上方 800 字提示詞整合 1 次。</p>
+    </div>
+
+    <div class="call-block">
+      <h3>步驟 8：最終住院週報</h3>
+      <p class="src">資料來源：<strong>步驟 0～5 彙整（含步驟 0-1 歷次週報）</strong>、<strong>步驟 6 醫囑濃縮摘要</strong>，加上<strong>步驟 6-1 病程紀錄（原文或濃縮摘要）</strong></p>
       <p class="label">提示詞內容</p>
       <div class="prompt">
         <p>請根據以下各段原始資料，產出一份住院週報。目標區間：起～迄。請以目標區間為準，只整理區間內的資料，區間外的資料請忽略。</p>
+        <p><strong>補登條件句（僅本週含補登病程紀錄時自動加入）：</strong>此外，「=== 病程紀錄 ===」或「=== 病程紀錄摘要 ===」段落中註明為補登的紀錄，臨床時間雖早於目標區間，但是在目標區間內才補寫，仍請納入整理，並註明為補登；此例外只適用於病程紀錄，其他段落的區間外資料仍請忽略。</p>
         <p><strong>原則：</strong>專業、精簡、濃縮但不失真。</p>
         <p><strong>限制：</strong>不可自行推測或新增資料，只能根據提供的內容整理。</p>
         <p><strong>輸出格式：</strong>純文字，不可使用任何排版符號，以段落與縮排呈現層次，段落間空一行。</p>
-        <p><strong>長度限制：</strong>報告控制在 1000 字以內，不可超過。</p>
+        <p><strong>長度限制：</strong>報告控制在 1000 字以內，不可超過（若回應過長遭截斷，程式將自動改要求 <strong>700 字以內</strong>精簡重送 1 次）。</p>
       </div>
-      <p class="label">輸出三段結構</p>
+      <p class="label">輸出結構（2026/12/04 起改為兩段式）</p>
       <ol class="checks">
         <li>本週重要摘要</li>
         <li>本週主要處置與治療</li>
-        <li>下週建議與注意事項</li>
       </ol>
-      <p class="table-note">實際輸出範例請見「補充三、實際輸出範例」。</p>
+      <p class="table-note">若有歷次週報，報告最上方另含【本次住院重要摘要】。原第 3 段「下週建議與注意事項」已於本次改版移除；早期試辦輸出範例請見「補充三、實際輸出範例」。</p>
     </div>
     </div>
     </details>
@@ -655,14 +733,14 @@ td.r,th.r{text-align:right}
       <span class="toggle" aria-hidden="true"><span class="t-open">展開 ▾</span><span class="t-close">收合 ▴</span></span>
     </summary>
     <div class="panel-body">
-    <p class="lead">本作業已於指定護理站實際上線試辦，由護理人員於日常照護中使用。以下為試辦期間的實際輸出範例。</p>
+    <p class="lead">本作業已於院內全面上線，由醫師與專師於日常照護中使用。以下為早期試辦期間的實際輸出範例，呈現中英混合之臨床表達風格。</p>
 
     <h3>輸出風格：中英混合表達</h3>
     <p>生成內容以中文為骨架，專業術語保持英文（如 Left THR、Cefazoline、Hb、LR-RBC、Foley、PT、ROM exercise、non-weight bearing 等），符合臨床溝通習慣。</p>
 
-    <h3>實際輸出範例（試辦期間）</h3>
-    <p>以下為同一位病患、同一份資料的實際輸出，同一份報告內同時包含【本次住院重要摘要】與「1、2、3」三段式內容。</p>
-    <p class="callout">為保護病人隱私，範例中的實際日期已改以 <span class="redact">〔入院日〕</span> 等相對日期標示，其餘內容維持原始輸出。</p>
+    <h3>實際輸出範例（早期試辦期間・改版前）</h3>
+    <p>以下為早期試辦期間同一位病患之原始輸出，內含【本次住院重要摘要】與當時之三段式內容。</p>
+    <p class="callout"><strong>版本差異說明：</strong>本範例為納入病程紀錄與段落調整前的原始輸出，保留當時第 3 段「下週建議與注意事項」；<strong>2026/12/04 改版後已移除第 3 段</strong>，新版週報僅輸出【本次住院重要摘要】（有歷次週報時）與「1、本週重要摘要」、「2、本週主要處置與治療」。另為保護病人隱私，範例日期已改以 <span class="redact">〔入院日〕</span> 等相對日期標示。</p>
 
     <article class="report" aria-label="住院週報輸出範例">
       <h4>【本次住院重要摘要】</h4>
@@ -680,7 +758,7 @@ td.r,th.r{text-align:right}
       <p class="indent">執行傷口換藥、Hemovace治療及踝泵運動。</p>
       <p class="indent">PT介入：進行ROM exercise、strengthening exercise及stretching exercise，練習站立並教導自主式屈膝活動，要求患肢non-weight bearing且使用助行器。</p>
 
-      <h4>3、下週建議與注意事項</h4>
+      <h4>3、下週建議與注意事項（改版前舊制，新版已移除）</h4>
       <p>追蹤CBC以評估貧血恢復狀況。</p>
       <p>持續術後疼痛管理。</p>
       <p>預計移除引流管。</p>
@@ -693,8 +771,8 @@ td.r,th.r{text-align:right}
 
   <footer class="footer">
     <p>住院 Weekly Summary 自動產生作業｜採用成效統計與補充資料</p>
-    <p>製作日期：<span class="num">2026-09-29</span>　｜　更新日期：<span class="num">2026-11-25</span></p>
-    <p>本文件僅供院內主管單位簡報說明用途，內容涉及之技術細節請參照《住院週報自動產生作業說明書.md》。</p>
+    <p>製作日期：<span class="num">2026-09-29</span>　｜　更新日期：<span class="num">2026-12-04</span></p>
+    <p>本文件僅供院內主管單位簡報說明用途，內容涉及之技術細節請參照《住院週報自動產生作業說明書.md》與《住院週報病程紀錄納入修改計畫書.md》。</p>
   </footer>
 </main>
 
